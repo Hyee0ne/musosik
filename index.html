@@ -2,31 +2,183 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>무소식이희소식</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>무소식이희소식 — 연락 안 해도 안부가 보이는 곳</title>
+<meta name="description" content="친구들 아바타만 보는, 메시지 없는 SNS. 많이 걸으면 신발에 먼지가, 피곤하면 다크서클이 생겨요.">
 <meta property="og:title" content="무소식이희소식">
-<meta property="og:description" content="말 없이, 서로의 아바타로 안부만 보는 친구 공간">
+<meta property="og:description" content="연락 안 해도 안부가 보이는 곳. 친구들 아바타만 보는, 메시지 없는 SNS">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://stillkicking.ricecookey.com/">
 <meta property="og:image" content="https://stillkicking.ricecookey.com/i/og.png">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6821191204">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="icon" href="assets/icon.png">
+<meta name="theme-color" content="#000000">
 <style>
-  :root { color-scheme: light dark; --bg: #f6f3ee; --fg: #1b1a17; --muted: #6b665d; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #151412; --fg: #f1ede6; --muted: #a39d92; } }
-  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.6 -apple-system, "Apple SD Gothic Neo", sans-serif; }
-  main { max-width: 560px; margin: 0 auto; padding: 48px 16px; }
-  img { width: 100%; height: auto; display: block; border: 2px solid var(--fg); }
-  h1 { font-size: 28px; margin: 24px 0 8px; }
-  p { color: var(--muted); margin: 0 0 12px; }
+  :root { --bg:#000; --fg:#fff; --muted:#a8a8a8; --line:#2a2a2a; --card:#141414; --accent:#ff4d6d; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--fg);
+         font:17px/1.6 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+         word-break:keep-all; padding-bottom:96px; }
+  a { color:inherit; }
+  .wrap { max-width:560px; margin:0 auto; padding:0 22px; }
+  section { padding:72px 0 0; }
+  h2 { font-size:28px; line-height:1.3; margin:0 0 10px; letter-spacing:-0.02em; }
+  .lead { color:var(--muted); margin:0 0 28px; }
+
+  /* 첫 화면 */
+  .hero { padding-top:56px; text-align:center; }
+  .hero .title { width:88%; max-width:440px; height:auto; display:block; margin:0 auto; }
+  .hero .tag { font-size:22px; font-weight:700; margin:28px 0 6px; letter-spacing:-0.02em; }
+  .hero .sub { color:var(--muted); margin:0 0 28px; }
+  .cta { display:inline-flex; align-items:center; gap:10px; background:#fff; color:#000; text-decoration:none;
+         font-weight:800; font-size:18px; padding:16px 26px; border-radius:16px; }
+  .cta svg { width:22px; height:22px; }
+  .note { color:var(--muted); font-size:14px; margin:12px 0 0; }
+
+  .phone { width:62%; max-width:300px; margin:48px auto 0; border:3px solid #fff; border-radius:36px;
+           overflow:hidden; background:#111; aspect-ratio:886/1920; }
+  .phone video { width:100%; height:100%; object-fit:cover; display:block; }
+
+  /* 아바타 모습 */
+  .looks { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .look { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:10px 6px 14px; text-align:center; }
+  .look .pic { position:relative; aspect-ratio:1/1; }
+  .look img { position:absolute; inset:0; width:100%; height:100%; image-rendering:pixelated; transition:opacity .35s; }
+  .look .state { opacity:0; }
+  .look.on .state { opacity:1; }
+  .look.on .plain { opacity:0; }
+  .look b { display:block; font-size:15px; margin-top:4px; }
+  .look span { font-size:13px; color:var(--muted); }
+  .look.on span { color:#fff; }
+  .look.hint { display:flex; flex-direction:column; justify-content:center; font-size:14px; color:var(--muted); line-height:1.5; }
+
+  /* 화면들 */
+  .shots { display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:0 22px 8px;
+           margin:0 -22px; scrollbar-width:none; }
+  .shots::-webkit-scrollbar { display:none; }
+  .shots img { height:auto; width:62%; max-width:280px; flex:none; border-radius:18px; scroll-snap-align:center; }
+
+  /* 보이는 것 */
+  .list { list-style:none; padding:0; margin:0; border-top:1px solid var(--line); }
+  .list li { padding:16px 0; border-bottom:1px solid var(--line); display:flex; gap:14px; }
+  .list li i { font-style:normal; width:28px; flex:none; text-align:center; }
+  .list li small { display:block; color:var(--muted); font-size:14px; }
+
+  details { border-bottom:1px solid var(--line); padding:16px 0; }
+  details:first-of-type { border-top:1px solid var(--line); }
+  summary { font-weight:700; cursor:pointer; list-style:none; display:flex; justify-content:space-between; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; color:var(--muted); }
+  details[open] summary::after { content:"–"; }
+  details p { color:var(--muted); margin:10px 0 0; }
+
+  .end { text-align:center; padding:88px 0 0; }
+  .end h2 { font-size:26px; }
+  footer { color:var(--muted); font-size:14px; text-align:center; padding:56px 0 24px; }
+  footer p { margin:6px 0; }
+
+  /* 아래 고정 버튼 */
+  .bar { position:fixed; left:0; right:0; bottom:0; padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+         background:linear-gradient(transparent, #000 35%); display:flex; justify-content:center;
+         transform:translateY(110%); transition:transform .3s; }
+  .bar.show { transform:none; }
+  .bar .cta { width:100%; max-width:520px; justify-content:center; }
+  @media (prefers-reduced-motion: reduce) { .look img, .bar { transition:none; } }
 </style>
 </head>
 <body>
-<main>
-  <img src="i/og.png" alt="무소식이희소식 글자 위에 아바타 일곱 명이 서 있는 그림" width="1200" height="630">
-  <h1>무소식이희소식</h1>
-  <p>말 없이, 서로의 아바타로 안부만 보는 친구 공간이에요.</p>
-  <p>친구에게 초대 링크를 받았다면, 앱을 깐 뒤 그 링크를 눌러 주세요.</p>
-  <p><a href="https://apps.apple.com/app/id6821191204"><b>앱스토어에서 받기</b></a></p>
-  <p><a href="support/">도움말</a> · <a href="privacy/">개인정보 처리방침</a></p>
+
+<header class="hero wrap">
+  <img class="title" src="assets/title-white.png" alt="무소식이희소식" width="1200" height="391">
+  <p class="tag">연락 안 해도 안부가 보이는 곳</p>
+  <p class="sub">친구들 아바타만 보는, 메시지 없는 SNS</p>
+  <a class="cta" id="top-cta" href="https://apps.apple.com/app/id6821191204">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+    앱스토어에서 무료로 받기
+  </a>
+  <p class="note">아이폰 앱이에요 · 애플워치가 있으면 더 재밌어요</p>
+
+  <div class="phone">
+    <video src="assets/preview.mp4" poster="assets/preview-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>모습만 봐도<br>대충 알 수 있어요</h2>
+    <p class="lead">아바타는 애플워치·아이폰 건강 기록을 따라 15분마다 바뀌어요. 눌러 보세요.</p>
+    <div class="looks" id="looks">
+      <div class="look"><div class="pic"><img class="plain" src="assets/minji_plain.png" alt=""><img class="state" src="assets/minji_state.png" alt="머리띠를 두른 민지"></div><b>민지</b><span>운동하는 듯</span></div>
+      <div class="look"><div class="pic"><img class="plain" src="assets/doyun_plain.png" alt=""><img class="state" src="assets/doyun_state.png" alt="눈 감고 조는 도윤"></div><b>도윤</b><span>조는 듯</span></div>
+      <div class="look"><div class="pic"><img class="plain" src="assets/haeun_plain.png" alt=""><img class="state" src="assets/haeun_state.png" alt="창백하고 다크서클이 생긴 하은"></div><b>하은</b><span>지친 듯</span></div>
+      <div class="look"><div class="pic"><img class="plain" src="assets/junho_plain.png" alt=""><img class="state" src="assets/junho_state.png" alt="신발에 먼지가 묻은 준호"></div><b>준호</b><span>많이 걸은 듯</span></div>
+      <div class="look"><div class="pic"><img class="plain" src="assets/seoyeon_plain.png" alt=""><img class="state" src="assets/seoyeon_state.png" alt="땀 흘리는 서연"></div><b>서연</b><span>많이 움직이는 듯</span></div>
+      <div class="look hint">헤어·옷·모자로<br>나처럼<br>꾸밀 수 있어요</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>앱을 안 열어도 돼요</h2>
+    <p class="lead">홈 화면 위젯, 애플워치 시계 화면에 친구 아바타를 달아 두면 끝이에요.</p>
+    <div class="shots">
+      <img src="assets/shot-2.jpg" alt="친구 아바타 화면" loading="lazy" width="660" height="1434">
+      <img src="assets/shot-3.jpg" alt="애플워치 시계 화면" loading="lazy" width="660" height="1434">
+      <img src="assets/shot-6.jpg" alt="홈 화면 위젯" loading="lazy" width="660" height="1434">
+      <img src="assets/shot-4.jpg" alt="오늘 타임라인" loading="lazy" width="660" height="1434">
+      <img src="assets/shot-5.jpg" alt="아바타 꾸미기" loading="lazy" width="660" height="1434">
+    </div>
+  </section>
+
+  <section>
+    <h2>친구에게 보이는 건<br>이 정도예요</h2>
+    <p class="lead">메시지 칸은 없어요. 그 밖의 숫자는 나만 봐요.</p>
+    <ul class="list">
+      <li><i>🧍</i><div>아바타 모습과 지금 상태<small>"걷는 듯", "차로 이동하는 듯" 같은 말로</small></div></li>
+      <li><i>👟</i><div>오늘 걸음 수</div></li>
+      <li><i style="color:var(--accent)">♥</i><div>마지막으로 잰 심박<small>워치를 차고 있으면 이름 앞에 빨간 하트가 켜져요</small></div></li>
+      <li><i>🔒</i><div>체중·수면·위치는 아예 읽지 않아요<small>서버 없이 애플 iCloud로만 주고받아요</small></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>궁금한 것</h2>
+    <details><summary>애플워치가 없어도 되나요?</summary><p>네, 아이폰만 있어도 걸음과 움직임으로 아바타가 바뀌어요. 워치가 있으면 심박·운동·조는 모습까지 보여요.</p></details>
+    <details><summary>돈 내야 하나요?</summary><p>무료예요. 일부 꾸미기 아이템만 코인으로 사는데, 매일 들어오면 코인이 쌓여요.</p></details>
+    <details><summary>친구는 어떻게 불러요?</summary><p>앱에서 방을 만들고 초대 링크를 보내면 돼요. 한 방에 여섯 명, 방은 다섯 개까지 만들 수 있어요. 가족방·커플방·친구방을 따로 두는 식이에요.</p></details>
+    <details><summary>안드로이드도 되나요?</summary><p>아직은 아이폰에서만 돼요.</p></details>
+  </section>
+
+  <div class="end">
+    <h2>무소식이 희소식이 되게</h2>
+    <p class="lead">오늘도 다들 잘 살고 있는지, 슬쩍 보세요.</p>
+    <a class="cta" href="https://apps.apple.com/app/id6821191204">앱스토어에서 받기</a>
+  </div>
+
+  <footer>
+    <p>초대 링크를 받았다면, 앱을 깐 뒤 그 링크를 한 번 더 눌러 주세요.</p>
+    <p><a href="support/">도움말</a> · <a href="privacy/">개인정보 처리방침</a> · <a href="watch/">워치 페이스</a></p>
+    <p>무소식이희소식은 의료용 앱이 아니에요.</p>
+  </footer>
 </main>
+
+<div class="bar" id="bar"><a class="cta" href="https://apps.apple.com/app/id6821191204">앱스토어에서 무료로 받기</a></div>
+
+<script>
+  // 아바타: 평범한 모습 ↔ 상태 모습을 번갈아, 누르면 바로 바뀜
+  const looks = [...document.querySelectorAll('.look:not(.hint)')];
+  looks.forEach(l => l.addEventListener('click', () => l.classList.toggle('on')));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let i = 0;
+    setInterval(() => { looks[i % looks.length].classList.toggle('on'); i++; }, 900);
+  } else { looks.forEach(l => l.classList.add('on')); }
+
+  // 첫 버튼이 화면 밖으로 나가면 아래 고정 버튼
+  const bar = document.getElementById('bar');
+  new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting))
+    .observe(document.getElementById('top-cta'));
+</script>
 </body>
 </html>
