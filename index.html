@@ -126,10 +126,10 @@
 <div class="bar" id="bar"><a class="cta" href="https://apps.apple.com/app/apple-store/id6821191204?pt=129108053&ct=web&mt=8" data-store>앱스토어에서 무료로 받기</a></div>
 
 <script>
-  // 앱스토어 캠페인 링크: 인스타 광고(?ref=ig)로 온 사람은 ct=ig-landing, 그 밖은 ct=web
+  // 앱스토어 캠페인 링크: 인스타 광고(?ref=ig)로 온 사람은 ct=landing, 그 밖은 ct=web
   const ref = new URLSearchParams(location.search).get('ref');
   if (ref) {
-    const ct = ref === 'ig' ? 'ig-landing' : ('web-' + ref.replace(/[^a-z0-9-]/gi, '').slice(0, 30));
+    const ct = ref === 'ig' ? 'landing' : ('web-' + ref.replace(/[^a-z0-9-]/gi, '').slice(0, 30));
     document.querySelectorAll('a[data-store]').forEach(a => { a.href = a.href.replace('ct=web', 'ct=' + ct); });
   }
 
