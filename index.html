@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://stillkicking.ricecookey.com/">
 <meta property="og:image" content="https://stillkicking.ricecookey.com/i/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="apple-itunes-app" content="app-id=6821191204">
+<meta name="apple-itunes-app" content="app-id=6821191204, affiliate-data=pt=129108053&ct=web">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <link rel="icon" href="assets/icon.png">
 <meta name="theme-color" content="#000000">
@@ -83,7 +83,7 @@
   <img class="title" src="assets/title-white.png" alt="무소식이희소식" width="1200" height="391">
   <p class="tag">연락 안 해도 안부가 보이는 곳</p>
   <p class="sub">친구들 아바타만 보는, 메시지 없는 SNS</p>
-  <a class="cta" id="top-cta" href="https://apps.apple.com/app/id6821191204">
+  <a class="cta" id="top-cta" href="https://apps.apple.com/app/apple-store/id6821191204?pt=129108053&ct=web&mt=8" data-store>
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.5-1-2.5-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
     앱스토어에서 무료로 받기
   </a>
@@ -118,14 +118,21 @@
   <div class="end">
     <h2>무소식이 희소식이 되게</h2>
     <p class="lead">오늘도 다들 잘 살고 있는지, 슬쩍 보세요.</p>
-    <a class="cta" href="https://apps.apple.com/app/id6821191204">앱스토어에서 받기</a>
+    <a class="cta" href="https://apps.apple.com/app/apple-store/id6821191204?pt=129108053&ct=web&mt=8" data-store>앱스토어에서 받기</a>
   </div>
 
 </main>
 
-<div class="bar" id="bar"><a class="cta" href="https://apps.apple.com/app/id6821191204">앱스토어에서 무료로 받기</a></div>
+<div class="bar" id="bar"><a class="cta" href="https://apps.apple.com/app/apple-store/id6821191204?pt=129108053&ct=web&mt=8" data-store>앱스토어에서 무료로 받기</a></div>
 
 <script>
+  // 앱스토어 캠페인 링크: 인스타 광고(?ref=ig)로 온 사람은 ct=ig-landing, 그 밖은 ct=web
+  const ref = new URLSearchParams(location.search).get('ref');
+  if (ref) {
+    const ct = ref === 'ig' ? 'ig-landing' : ('web-' + ref.replace(/[^a-z0-9-]/gi, '').slice(0, 30));
+    document.querySelectorAll('a[data-store]').forEach(a => { a.href = a.href.replace('ct=web', 'ct=' + ct); });
+  }
+
   // 아바타: 평범한 모습 ↔ 상태 모습을 번갈아, 누르면 바로 바뀜
   const looks = [...document.querySelectorAll('.look:not(.hint)')];
   looks.forEach(l => l.addEventListener('click', () => l.classList.toggle('on')));
