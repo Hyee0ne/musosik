@@ -2,6 +2,11 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<script>
+  // 광고 B(앱스토어 직행): ?ref=direct면 랜딩을 그리지 않고 곧바로 앱스토어(ct=Reels)로
+  if (new URLSearchParams(location.search).get('ref') === 'direct')
+    location.replace('https://apps.apple.com/app/apple-store/id6821191204?pt=129108053&ct=Reels&mt=8');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>무소식이희소식 — 연락 안 해도 안부가 보이는 곳</title>
 <meta name="description" content="친구들 아바타만 보는, 메시지 없는 SNS. 많이 걸으면 신발에 먼지가, 피곤하면 다크서클이 생겨요.">
